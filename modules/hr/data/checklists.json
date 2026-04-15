@@ -1,0 +1,50 @@
+[
+  {
+    "checklist_id": "f83aabca-2efd-4d59-a7b5-4c40b5ee53c8",
+    "command_id": "demo-cmd-002",
+    "ticket_id": "d7f58d46-b7dd-4b0e-a26a-a8e38b893f8e",
+    "correlation_id": "demo-live-corr-001",
+    "type": "onboarding",
+    "employee_email": "synthetic.new@example.test",
+    "artifacts": [
+      {
+        "type": "checklist_item",
+        "item": "email_account_creation",
+        "status": "completed",
+        "details": "Email account queued in mock directory."
+      },
+      {
+        "type": "checklist_item",
+        "item": "ad_account_provisioning",
+        "status": "created",
+        "details": {
+          "action": "Create",
+          "status": "created",
+          "username": "synthetic.employee",
+          "email": "synthetic.new@example.test",
+          "department": "Engineering",
+          "ou": "OU=Engineering,DC=enterprise,DC=demo"
+        }
+      },
+      {
+        "type": "checklist_item",
+        "item": "equipment_request",
+        "status": "completed",
+        "details": "Laptop and accessories requested from mock inventory."
+      },
+      {
+        "type": "checklist_item",
+        "item": "access_badge_request",
+        "status": "completed",
+        "details": "Badge request submitted to facilities."
+      },
+      {
+        "type": "checklist_item",
+        "item": "orientation_scheduling",
+        "status": "completed",
+        "details": "Orientation scheduled for 2026-04-15."
+      }
+    ],
+    "created_at": "2026-04-06T07:45:43.777412+00:00"
+  }
+]

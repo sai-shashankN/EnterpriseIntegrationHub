@@ -1,0 +1,466 @@
+{
+  "name": "Enterprise Integration Hub - Ticket Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "ticket-processing",
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "ticket_id",
+              "value": "={{$json.body.ticket_id || $json.ticket_id}}"
+            },
+            {
+              "name": "workflow_run_id",
+              "value": "={{$json.body.workflow_run_id || $json.workflow_run_id}}"
+            },
+            {
+              "name": "correlation_id",
+              "value": "={{$json.body.correlation_id || $json.correlation_id}}"
+            },
+            {
+              "name": "assigned_module",
+              "value": "={{$json.body.assigned_module || $json.assigned_module || 'general'}}"
+            },
+            {
+              "name": "category",
+              "value": "={{$json.body.category || $json.category || 'general_inquiry'}}"
+            },
+            {
+              "name": "priority",
+              "value": "={{$json.body.priority || $json.priority || 'P3'}}"
+            },
+            {
+              "name": "command_id",
+              "value": "={{'cmd-' + ($json.body.ticket_id || $json.ticket_id || 'unknown')}}"
+            },
+            {
+              "name": "action",
+              "value": "={{ ($json.body.assigned_module || $json.assigned_module) === 'hr' ? (($json.body.category || $json.category) === 'onboarding' ? 'onboard_employee' : (($json.body.category || $json.category) === 'access_request' ? 'onboard_employee' : 'payroll_inquiry')) : (($json.body.assigned_module || $json.assigned_module) === 'finance' ? (($json.body.category || $json.category) === 'purchase_order' ? 'validate_purchase_order' : 'check_budget') : (($json.body.assigned_module || $json.assigned_module) === 'ops' ? (($json.body.category || $json.category) === 'server_issue' ? 'health_check' : 'remediate') : 'search_kb')) }}"
+            }
+          ],
+          "boolean": [
+            {
+              "name": "dry_run",
+              "value": false
+            }
+          ],
+          "number": [
+            {
+              "name": "attempt",
+              "value": 1
+            }
+          ],
+          "json": [
+            {
+              "name": "payload",
+              "value": "={{ ($json.body.assigned_module || $json.assigned_module) === 'hr' ? { employee_name: 'Synthetic Demo User', employee_email: 'synthetic.demo@example.test', department: 'HR', start_date: '2026-04-15', manager_name: 'Synthetic Manager', role_title: 'Analyst', employee_id: 'EMP-SEED-0001', inquiry_type: 'pay_stub' } : (($json.body.assigned_module || $json.assigned_module) === 'finance' ? { po_number: 'PO-DEMO-1001', vendor_name: 'Synthetic Vendor Ltd', amount: '2500.00', currency: 'USD', cost_center: 'CC-100', requested_by: 'seed_script' } : (($json.body.assigned_module || $json.assigned_module) === 'ops' ? { action: 'restart_service', service_name: 'synthetic-service', log_name: 'System', max_events: 25, level: 'Error' } : { query: $json.body.title || $json.title || 'synthetic kb search', max_results: 5 })) }}"
+            }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Normalize Dispatch",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        420,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'accepted', workflow: 'ticket_processing', ticket_id: $json.ticket_id, workflow_run_id: $json.workflow_run_id, correlation_id: $json.correlation_id } }}"
+      },
+      "id": "3",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        700,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{$json.assigned_module}}",
+        "rules": {
+          "rules": [
+            {
+              "operation": "equal",
+              "value2": "hr"
+            },
+            {
+              "operation": "equal",
+              "value2": "finance"
+            },
+            {
+              "operation": "equal",
+              "value2": "ops"
+            }
+          ]
+        }
+      },
+      "id": "4",
+      "name": "Route by Module",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        700,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://hr-module:8001/api/v1/commands",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { command_id: $json.command_id, ticket_id: $json.ticket_id, correlation_id: $json.correlation_id, module: 'hr', action: $json.action, requested_by: 'n8n', attempt: $json.attempt, dry_run: $json.dry_run, payload: $json.payload, workflow_run_id: $json.workflow_run_id } }}",
+        "options": {}
+      },
+      "id": "5",
+      "name": "Call HR Module",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        120
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://finance-module:8002/api/v1/commands",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { command_id: $json.command_id, ticket_id: $json.ticket_id, correlation_id: $json.correlation_id, module: 'finance', action: $json.action, requested_by: 'n8n', attempt: $json.attempt, dry_run: $json.dry_run, payload: $json.payload, workflow_run_id: $json.workflow_run_id } }}",
+        "options": {}
+      },
+      "id": "6",
+      "name": "Call Finance Module",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        260
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://ops-module:8003/api/v1/commands",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { command_id: $json.command_id, ticket_id: $json.ticket_id, correlation_id: $json.correlation_id, module: 'ops', action: $json.action, requested_by: 'n8n', attempt: $json.attempt, dry_run: $json.dry_run, payload: $json.payload, workflow_run_id: $json.workflow_run_id } }}",
+        "options": {}
+      },
+      "id": "7",
+      "name": "Call Ops Module",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        400
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://general-module:8004/api/v1/commands",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { command_id: $json.command_id, ticket_id: $json.ticket_id, correlation_id: $json.correlation_id, module: 'general', action: $json.action, requested_by: 'n8n', attempt: $json.attempt, dry_run: $json.dry_run, payload: $json.payload, workflow_run_id: $json.workflow_run_id } }}",
+        "options": {}
+      },
+      "id": "8",
+      "name": "Call General Module",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        540
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.status || $json.body.status || 'failed'}}",
+              "operation": "notEqual",
+              "value2": "failed"
+            }
+          ]
+        }
+      },
+      "id": "9",
+      "name": "Module Succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://gateway:8000/api/v1/workflows/{{$json.workflow_run_id}}/callback",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{$env.GATEWAY_API_KEY || 'changeme'}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { status: 'completed', error_code: null, error_message: null } }}"
+      },
+      "id": "10",
+      "name": "Gateway Success Callback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://gateway:8000/api/v1/tickets/{{$json.ticket_id}}/events",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{$env.GATEWAY_API_KEY || 'changeme'}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { event_type: 'ticket.module_failed', actor_type: 'workflow_engine', actor_id: 'n8n', correlation_id: $json.correlation_id, message: 'Module execution failed inside n8n.', payload_json: { command_id: $json.command_id, module: $json.assigned_module, status: $json.status || 'failed', error_code: $json.error_code || 'module_failed', error_message: $json.error_message || 'Module returned a failed status.' }, visibility: 'internal' } }}"
+      },
+      "id": "11",
+      "name": "Record Failure Event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://gateway:8000/api/v1/workflows/{{$json.workflow_run_id}}/callback",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{$env.GATEWAY_API_KEY || 'changeme'}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { status: 'failed', error_code: $json.error_code || 'module_failed', error_message: $json.error_message || 'Module execution failed.' } }}"
+      },
+      "id": "12",
+      "name": "Gateway Failure Callback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1820,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "waitUntil",
+        "dateTime": "={{$now.plus({minutes: 15})}}"
+      },
+      "id": "13",
+      "name": "SLA Timer Placeholder",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        980,
+        680
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Dispatch": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Route by Module",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "SLA Timer Placeholder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Module": {
+      "main": [
+        [
+          {
+            "node": "Call HR Module",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Finance Module",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Ops Module",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call General Module",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call HR Module": {
+      "main": [
+        [
+          {
+            "node": "Module Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Finance Module": {
+      "main": [
+        [
+          {
+            "node": "Module Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Ops Module": {
+      "main": [
+        [
+          {
+            "node": "Module Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call General Module": {
+      "main": [
+        [
+          {
+            "node": "Module Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Module Succeeded?": {
+      "main": [
+        [
+          {
+            "node": "Gateway Success Callback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Failure Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Failure Event": {
+      "main": [
+        [
+          {
+            "node": "Gateway Failure Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {},
+  "versionId": "00000000-0000-0000-0000-000000000005",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

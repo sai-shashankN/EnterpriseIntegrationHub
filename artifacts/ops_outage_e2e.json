@@ -1,0 +1,352 @@
+{
+  "generated_at": "2026-04-15T08:44:19.575666+00:00",
+  "scenario": "ops_outage_ticket_lifecycle",
+  "input": {
+    "source_system": "api",
+    "source_record_id": "DEMO-OPS-OUTAGE-001",
+    "idempotency_key": "ops-outage-demo-001",
+    "correlation_id": "corr-demo-ops-001",
+    "requester_name": "Synthetic Demo User",
+    "requester_email": "synthetic.demo@example.test",
+    "requester_department": "IT",
+    "title": "Synthetic production API outage",
+    "description": "Synthetic ticket for a production API outage requiring ops triage and resolution.",
+    "requested_service": "ops",
+    "priority_hint": "P1"
+  },
+  "http_trace": {
+    "create_ticket": {
+      "status_code": 201,
+      "body": {
+        "id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+        "tenant_key": "demo",
+        "source_system": "api",
+        "source_record_id": "DEMO-OPS-OUTAGE-001",
+        "idempotency_key": "ops-outage-demo-001",
+        "correlation_id": "corr-demo-ops-001",
+        "requester_name": "Synthetic Demo User",
+        "requester_email": "synthetic.demo@example.test",
+        "requester_employee_id": null,
+        "requester_department": "IT",
+        "title": "Synthetic production API outage",
+        "description": "Synthetic ticket for a production API outage requiring ops triage and resolution.",
+        "requested_service": "ops",
+        "category": "server_issue",
+        "subcategory": null,
+        "priority": "P3",
+        "classification_source": "rule",
+        "severity_reason": null,
+        "assigned_team": "ops_it",
+        "assigned_module": "ops",
+        "status": "routed",
+        "manual_override": false,
+        "routing_policy_version": "1.0",
+        "resolution_code": null,
+        "resolution_summary": null,
+        "first_response_at": null,
+        "response_due_at": "2026-04-15T12:44:19.445099",
+        "resolution_due_at": "2026-04-16T08:44:19.445099",
+        "resolved_at": null,
+        "closed_at": null,
+        "created_at": "2026-04-15T08:44:19.445099",
+        "updated_at": "2026-04-15T08:44:19.464001"
+      }
+    },
+    "workflow_callback": {
+      "status_code": 200,
+      "body": {
+        "workflow_run_id": "e324f2f5-18a5-4457-a5f8-628dd47ad8ab",
+        "status": "completed"
+      }
+    },
+    "resolve_ticket": {
+      "status_code": 200,
+      "body": {
+        "id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+        "tenant_key": "demo",
+        "source_system": "api",
+        "source_record_id": "DEMO-OPS-OUTAGE-001",
+        "idempotency_key": "ops-outage-demo-001",
+        "correlation_id": "corr-demo-ops-001",
+        "requester_name": "Synthetic Demo User",
+        "requester_email": "synthetic.demo@example.test",
+        "requester_employee_id": null,
+        "requester_department": "IT",
+        "title": "Synthetic production API outage",
+        "description": "Synthetic ticket for a production API outage requiring ops triage and resolution.",
+        "requested_service": "ops",
+        "category": "server_issue",
+        "subcategory": null,
+        "priority": "P3",
+        "classification_source": "rule",
+        "severity_reason": null,
+        "assigned_team": "ops_it",
+        "assigned_module": "ops",
+        "status": "resolved",
+        "manual_override": false,
+        "routing_policy_version": "1.0",
+        "resolution_code": "fixed",
+        "resolution_summary": null,
+        "first_response_at": null,
+        "response_due_at": "2026-04-15T12:44:19.445099",
+        "resolution_due_at": "2026-04-16T08:44:19.445099",
+        "resolved_at": "2026-04-15T08:44:19.519590",
+        "closed_at": null,
+        "created_at": "2026-04-15T08:44:19.445099",
+        "updated_at": "2026-04-15T08:44:19.529503"
+      }
+    },
+    "list_tickets": {
+      "status_code": 200,
+      "body": []
+    },
+    "get_ticket": {
+      "status_code": 200,
+      "body": {
+        "id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+        "tenant_key": "demo",
+        "source_system": "api",
+        "source_record_id": "DEMO-OPS-OUTAGE-001",
+        "idempotency_key": "ops-outage-demo-001",
+        "correlation_id": "corr-demo-ops-001",
+        "requester_name": "Synthetic Demo User",
+        "requester_email": "synthetic.demo@example.test",
+        "requester_employee_id": null,
+        "requester_department": "IT",
+        "title": "Synthetic production API outage",
+        "description": "Synthetic ticket for a production API outage requiring ops triage and resolution.",
+        "requested_service": "ops",
+        "category": "server_issue",
+        "subcategory": null,
+        "priority": "P3",
+        "classification_source": "rule",
+        "severity_reason": null,
+        "assigned_team": "ops_it",
+        "assigned_module": "ops",
+        "status": "resolved",
+        "manual_override": false,
+        "routing_policy_version": "1.0",
+        "resolution_code": "fixed",
+        "resolution_summary": null,
+        "first_response_at": null,
+        "response_due_at": "2026-04-15T12:44:19.445099",
+        "resolution_due_at": "2026-04-16T08:44:19.445099",
+        "resolved_at": "2026-04-15T08:44:19.519590",
+        "closed_at": null,
+        "created_at": "2026-04-15T08:44:19.445099",
+        "updated_at": "2026-04-15T08:44:19.529503"
+      }
+    },
+    "get_events": {
+      "status_code": 200,
+      "body": [
+        {
+          "id": "896b8c71-c8ee-4bd9-8b51-bf300ab453f4",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.created",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Ticket created.",
+          "payload_json": {
+            "status": "new",
+            "source_system": "api",
+            "source_record_id": "DEMO-OPS-OUTAGE-001"
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.448557"
+        },
+        {
+          "id": "881588fe-1f76-49cf-831a-2066dfd28bf3",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.classified",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Ticket classified by rule-based classifier.",
+          "payload_json": {
+            "category": "server_issue",
+            "subcategory": null,
+            "priority": "P3",
+            "classification_source": "rule"
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.453599"
+        },
+        {
+          "id": "63095e3f-6f24-44f3-99e0-e0d48921d7f7",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.routed",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Ticket routed using rule-based policy.",
+          "payload_json": {
+            "assigned_team": "ops_it",
+            "assigned_module": "ops",
+            "routing_policy_version": "1.0"
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.456872"
+        },
+        {
+          "id": "6656c7c8-500b-4c9d-a571-f4e4c0897c6a",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.status_changed",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Ticket status changed to triaged.",
+          "payload_json": {
+            "from_status": "new",
+            "to_status": "triaged"
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.458476"
+        },
+        {
+          "id": "0baa5ecb-a7da-4f54-8188-ee9f4b98ae7e",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.status_changed",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Ticket status changed to routed.",
+          "payload_json": {
+            "from_status": "triaged",
+            "to_status": "routed"
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.459763"
+        },
+        {
+          "id": "6518881d-8811-46ab-be36-3943e92a0e16",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.sla_set",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Ticket SLA deadlines materialized.",
+          "payload_json": {
+            "policy_version": "1.0",
+            "response_due_at": "2026-04-15T12:44:19.445099+00:00",
+            "resolution_due_at": "2026-04-16T08:44:19.445099+00:00"
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.463069"
+        },
+        {
+          "id": "77498b44-6cdd-41f8-bf25-8e3e90753eed",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.workflow_dispatched",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Workflow dispatch recorded for n8n.",
+          "payload_json": {
+            "workflow_run_id": "e324f2f5-18a5-4457-a5f8-628dd47ad8ab",
+            "workflow_name": "ticket_processing",
+            "status": "dispatched",
+            "attempt": 1
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.466527"
+        },
+        {
+          "id": "f00ab826-9a9a-4ac3-a1d4-e9d257940585",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.workflow_completed",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": "e324f2f5-18a5-4457-a5f8-628dd47ad8ab",
+          "message": "Workflow callback received with status completed.",
+          "payload_json": {
+            "workflow_run_id": "e324f2f5-18a5-4457-a5f8-628dd47ad8ab",
+            "status": "completed",
+            "error_code": null,
+            "error_message": null,
+            "request_correlation_id": "f1c7d733-520b-44ca-9e0e-378151878bf6"
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.488150"
+        },
+        {
+          "id": "0ba345b2-dfe9-449d-a34b-737a4b52e227",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.resolution_notes_added",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Resolution notes added.",
+          "payload_json": {
+            "resolution_notes": "Restarted the failing service, confirmed health, and closed the incident."
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.519980"
+        },
+        {
+          "id": "d34f02aa-cfc6-4718-bbcb-b4fc37468f7e",
+          "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+          "event_type": "ticket.status_changed",
+          "actor_type": "system",
+          "actor_id": "gateway",
+          "correlation_id": "corr-demo-ops-001",
+          "causation_id": null,
+          "message": "Ticket status changed to resolved.",
+          "payload_json": {
+            "from_status": "in_progress",
+            "to_status": "resolved",
+            "resolution_code": "fixed",
+            "resolved_at": "2026-04-15T08:44:19.519590+00:00"
+          },
+          "visibility": "internal",
+          "created_at": "2026-04-15T08:44:19.528605"
+        }
+      ]
+    }
+  },
+  "captured_dispatches": [
+    {
+      "webhook_url": "http://localhost:5678/webhook/ticket-processing",
+      "ticket_id": "e2d5d4f0-8f6a-43ea-bee6-b05200447e10",
+      "workflow_run_id": "e324f2f5-18a5-4457-a5f8-628dd47ad8ab",
+      "correlation_id": "corr-demo-ops-001",
+      "category": "server_issue",
+      "priority": "P3",
+      "assigned_module": "ops"
+    }
+  ],
+  "scheduled_resolution_artifacts": [
+    "e2d5d4f0-8f6a-43ea-bee6-b05200447e10"
+  ],
+  "workflow_run": {
+    "id": "e324f2f5-18a5-4457-a5f8-628dd47ad8ab",
+    "workflow_name": "ticket_processing",
+    "status": "completed",
+    "attempt": 1,
+    "started_at": "2026-04-15T08:44:19.465474",
+    "finished_at": "2026-04-15T08:44:19.487828",
+    "duration_ms": 22
+  },
+  "event_types": [
+    "ticket.created",
+    "ticket.classified",
+    "ticket.routed",
+    "ticket.status_changed",
+    "ticket.status_changed",
+    "ticket.sla_set",
+    "ticket.workflow_dispatched",
+    "ticket.workflow_completed",
+    "ticket.resolution_notes_added",
+    "ticket.status_changed"
+  ]
+}

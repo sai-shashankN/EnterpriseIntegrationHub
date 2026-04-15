@@ -1,0 +1,113 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: enterprise-hub-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: ${POSTGRES_DB:-enterprise_hub}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: enterprise-hub-n8n
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "5678:5678"
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: ${POSTGRES_DB:-enterprise_hub}
+      DB_POSTGRESDB_USER: ${POSTGRES_USER:-hub}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      N8N_BASIC_AUTH_ACTIVE: "true"
+      N8N_BASIC_AUTH_USER: ${N8N_BASIC_AUTH_USER:-admin}
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_BASIC_AUTH_PASSWORD:-changeme}
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      WEBHOOK_URL: http://localhost:5678/
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: enterprise-hub-gateway
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+
+  hr-module:
+    build:
+      context: ./modules/hr
+      dockerfile: Dockerfile
+    container_name: enterprise-hub-hr-module
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+
+  finance-module:
+    build:
+      context: ./modules/finance
+      dockerfile: Dockerfile
+    container_name: enterprise-hub-finance-module
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+
+  ops-api:
+    build:
+      context: ./modules/ops/api
+      dockerfile: Dockerfile
+    container_name: enterprise-hub-ops-api
+    restart: unless-stopped
+    environment:
+      OPS_SCRIPTS_DIR: /app/scripts
+    volumes:
+      - ./modules/ops/scripts:/app/scripts:ro
+    ports:
+      - "8003:8003"
+
+  general-module:
+    build:
+      context: ./modules/general
+      dockerfile: Dockerfile
+    container_name: enterprise-hub-general-module
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-hub}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/${POSTGRES_DB:-enterprise_hub}
+    ports:
+      - "8004:8004"
+
+volumes:
+  postgres_data:

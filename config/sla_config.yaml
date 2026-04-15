@@ -1,0 +1,18 @@
+version: "1.0"
+policies:
+  P1:
+    response_minutes: 15
+    resolution_minutes: 120
+    escalation_target: "ops_manager"
+  P2:
+    response_minutes: 60
+    resolution_minutes: 480
+    escalation_target: "team_lead"
+  P3:
+    response_minutes: 240
+    resolution_minutes: 1440
+    escalation_target: "team_lead"
+  P4:
+    response_minutes: 1440
+    resolution_minutes: 4320
+    escalation_target: "none"
