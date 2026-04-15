@@ -22,7 +22,6 @@ artifacts/*.sqlite3
 artifacts/*.db
 modules/finance/.m2-home/
 
-Phase Prompts/
 .claude/
 
 .DS_Store
