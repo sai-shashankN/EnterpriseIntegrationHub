@@ -9,6 +9,7 @@ COPY gateway/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY gateway/app ./app
+COPY gateway/mcp_server.py ./mcp_server.py
 COPY gateway/alembic ./alembic
 COPY gateway/alembic.ini ./alembic.ini
 COPY config ./config

@@ -2,6 +2,19 @@
 
 Enterprise Integration Hub is a multi-service workflow hub for enterprise ticket intake, routing, workflow dispatch, SLA tracking, external-system sync, and operator visibility. The codebase is already beyond planning stage; the main improvement here is surfacing one concrete end-to-end path so a reviewer can see the system move a ticket through the gateway lifecycle.
 
+## Azure AgentOps
+
+The hub now includes a durable IT-support agent workflow built with LangGraph and an optional Microsoft Foundry model backend. Policy retrieval, structured diagnosis, guarded tools, named human approval, MCP exposure, OpenTelemetry spans, a 25-case evaluation dataset, Docker CI, Bicep, and a GitHub OIDC deployment workflow are included.
+
+- [Architecture and deployment guide](docs/AGENTOPS.md)
+- [Evaluation report](artifacts/agentops_eval_report.json)
+- `POST /api/v1/agentops/runs`
+- `POST /api/v1/agentops/runs/{run_id}/decision`
+- `GET /api/v1/agentops/runs/{run_id}`
+- `GET /api/v1/agentops/metrics/summary`
+
+The Foundry integration uses the current project endpoint form (`https://<account>.services.ai.azure.com/api/projects/<project>`) and `DefaultAzureCredential`. Deterministic execution remains available for local verification and becomes an explicit fallback if the configured cloud model cannot be reached.
+
 ## Real End-To-End Path
 
 The current exported lifecycle artifact lives in [artifacts/ops_outage_e2e.json](/C:/Users/LENOVO/Specializations/Workflow%20Automation/EnterpriseIntegrationHub/artifacts/ops_outage_e2e.json).
@@ -97,3 +110,11 @@ There is also a shell demo at [scripts/demo.sh](/C:/Users/LENOVO/Specializations
 - The exported path currently exercises the gateway lifecycle rather than every downstream module.
 - The `list_tickets` call in the exported artifact returns an empty list after resolution because the query filters on `assigned_team=ops_it` and `priority=P1`, while the actual stored priority is `P3`.
 - The next pass should add one module-specific end-to-end artifact, not just the gateway path.
+- The Azure deployment workflow is credential-gated: it requires GitHub OIDC secrets, an approved database URL, and an existing Microsoft Foundry project/model deployment.
+
+## Current platform references
+
+- [Microsoft Foundry project/agent endpoint contract](https://learn.microsoft.com/en-us/rest/api/microsoft-foundry/aiproject)
+- [Microsoft Foundry hosted agents with LangGraph support](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-deploy-own-code)
+- [LangGraph StateGraph](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- [Azure Monitor OpenTelemetry for Python](https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-configuration)

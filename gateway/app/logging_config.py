@@ -37,6 +37,12 @@ class JsonLogFormatter(logging.Formatter):
             "error_code",
             "ai_model",
             "prompt_version",
+            "trace_id",
+            "agent_run_id",
+            "node_name",
+            "risk_level",
+            "approval_required",
+            "estimated_cost_usd",
         ):
             if hasattr(record, field_name):
                 payload[field_name] = getattr(record, field_name)

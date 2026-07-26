@@ -65,6 +65,20 @@ class Settings(BaseSettings):
     openai_api_key: str | None = Field(default=None, alias="OPENAI_API_KEY")
     ai_confidence_threshold: float = Field(default=0.7, alias="AI_CONFIDENCE_THRESHOLD")
     ai_model_name: str = Field(default="gpt-4.1-mini", alias="AI_MODEL_NAME")
+    foundry_project_endpoint: str | None = Field(default=None, alias="FOUNDRY_PROJECT_ENDPOINT")
+    foundry_model_deployment_name: str = Field(
+        default="gpt-4.1-mini",
+        alias="FOUNDRY_MODEL_DEPLOYMENT_NAME",
+    )
+    agentops_backend: str = Field(default="deterministic", alias="AGENTOPS_BACKEND")
+    agentops_estimated_input_cost_per_million: float = Field(
+        default=0.40,
+        alias="AGENTOPS_INPUT_COST_PER_MILLION",
+    )
+    agentops_estimated_output_cost_per_million: float = Field(
+        default=1.60,
+        alias="AGENTOPS_OUTPUT_COST_PER_MILLION",
+    )
     servicenow_instance_url: str | None = Field(default=None, alias="SERVICENOW_INSTANCE_URL")
     servicenow_username: str | None = Field(default=None, alias="SERVICENOW_USERNAME")
     servicenow_password: str | None = Field(default=None, alias="SERVICENOW_PASSWORD")
@@ -73,7 +87,7 @@ class Settings(BaseSettings):
     discord_webhook_url: str | None = Field(default=None, alias="DISCORD_WEBHOOK_URL")
     notification_channel: str = Field(default="log", alias="NOTIFICATION_CHANNEL")
     service_name: str = "gateway"
-    app_version: str = "0.1.0"
+    app_version: str = "0.2.0"
     log_level: str = "INFO"
 
     model_config = SettingsConfigDict(

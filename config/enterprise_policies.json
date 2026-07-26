@@ -1,0 +1,54 @@
+[
+  {
+    "id": "POL-ACC-001",
+    "title": "Identity and access recovery",
+    "category": "access",
+    "keywords": ["password", "login", "locked", "mfa", "access", "account"],
+    "rules": [
+      "Self-service password reset is allowed only after MFA verification.",
+      "Privileged access changes require manager and security approval.",
+      "Never disclose or log a password, recovery code, or authentication secret."
+    ],
+    "owner": "Identity and Access Management",
+    "version": "2026.1"
+  },
+  {
+    "id": "POL-OPS-002",
+    "title": "Production service remediation",
+    "category": "operations",
+    "keywords": ["outage", "restart", "production", "service", "server", "unavailable"],
+    "rules": [
+      "Production restarts require an approved change or incident-commander approval.",
+      "Capture health evidence before and after remediation.",
+      "P1 emergency actions must retain the approval identity and reason."
+    ],
+    "owner": "Enterprise Operations",
+    "version": "2026.2"
+  },
+  {
+    "id": "POL-SEC-004",
+    "title": "Suspected device or account compromise",
+    "category": "security",
+    "keywords": ["phishing", "malware", "compromised", "suspicious", "stolen", "breach"],
+    "rules": [
+      "Escalate suspected compromise to Security Operations immediately.",
+      "Isolation actions require a named human approver unless an automated containment policy applies.",
+      "Do not ask the employee to forward secrets or authentication codes."
+    ],
+    "owner": "Security Operations",
+    "version": "2026.1"
+  },
+  {
+    "id": "POL-NET-003",
+    "title": "Remote access and VPN support",
+    "category": "network",
+    "keywords": ["vpn", "remote", "network", "wifi", "connection"],
+    "rules": [
+      "Confirm device compliance before refreshing a managed VPN profile.",
+      "Do not bypass conditional access controls.",
+      "Repeated failures are routed to the network support queue."
+    ],
+    "owner": "Network Engineering",
+    "version": "2026.1"
+  }
+]

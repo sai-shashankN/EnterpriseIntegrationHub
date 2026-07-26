@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.config import get_settings
+from app.agentops.observability import configure_agentops_telemetry
 from app.logging_config import configure_logging
 from app.middleware import CorrelationMiddleware
 from app.routes.events import router as events_router
@@ -14,7 +15,9 @@ from app.routes.operator import router as operator_router
 from app.routes.servicenow import router as servicenow_router
 from app.routes.tickets import router as tickets_router
 from app.routes.workflows import router as workflows_router
+from app.routes.agentops import router as agentops_router
 
+configure_agentops_telemetry()
 configure_logging(get_settings().log_level)
 logger = logging.getLogger(__name__)
 
@@ -48,6 +51,7 @@ def create_app() -> FastAPI:
     application.include_router(operator_router)
     application.include_router(servicenow_router)
     application.include_router(workflows_router)
+    application.include_router(agentops_router)
     return application
 
 
