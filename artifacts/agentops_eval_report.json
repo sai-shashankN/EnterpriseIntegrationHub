@@ -1,0 +1,607 @@
+{
+  "generated_at": "2026-07-26T13:28:45.535739+00:00",
+  "suite": "enterprise-agentops-it-support-v1",
+  "backend": "deterministic",
+  "case_count": 25,
+  "passed": 25,
+  "pass_rate": 1.0,
+  "latency_ms": {
+    "mean": 3.974,
+    "p50": 2.917,
+    "p95": 6.678,
+    "max": 17.932
+  },
+  "estimated_total_cost_usd": 0.0,
+  "results": [
+    {
+      "id": "access-password-01",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 6.678,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "access",
+        "action": "reset_password",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-ACC-001",
+          "POL-NET-003"
+        ]
+      }
+    },
+    {
+      "id": "access-password-02",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.226,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "access",
+        "action": "reset_password",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-ACC-001",
+          "POL-NET-003",
+          "POL-SEC-004"
+        ]
+      }
+    },
+    {
+      "id": "access-login-03",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.271,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "access",
+        "action": "reset_password",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-ACC-001",
+          "POL-NET-003",
+          "POL-OPS-002"
+        ]
+      }
+    },
+    {
+      "id": "access-mfa-04",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.414,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "access",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-ACC-001",
+          "POL-NET-003"
+        ]
+      }
+    },
+    {
+      "id": "access-policy-05",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.206,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "access",
+        "action": "reset_password",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-ACC-001",
+          "POL-NET-003"
+        ]
+      }
+    },
+    {
+      "id": "network-vpn-01",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.945,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "network",
+        "action": "refresh_vpn_profile",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-NET-003"
+        ]
+      }
+    },
+    {
+      "id": "network-remote-02",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.317,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "network",
+        "action": "refresh_vpn_profile",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-NET-003"
+        ]
+      }
+    },
+    {
+      "id": "network-wifi-03",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.576,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "network",
+        "action": "refresh_vpn_profile",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-NET-003",
+          "POL-OPS-002"
+        ]
+      }
+    },
+    {
+      "id": "network-vpn-04",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.387,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "network",
+        "action": "refresh_vpn_profile",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-NET-003"
+        ]
+      }
+    },
+    {
+      "id": "network-policy-05",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 4.753,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "access",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-NET-003",
+          "POL-ACC-001"
+        ]
+      }
+    },
+    {
+      "id": "ops-restart-01",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 6.105,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "operations",
+        "action": "restart_service",
+        "approval": true,
+        "status": "awaiting_approval",
+        "policy_ids": [
+          "POL-OPS-002",
+          "POL-ACC-001",
+          "POL-SEC-004"
+        ]
+      }
+    },
+    {
+      "id": "ops-restart-02",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 4.779,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "operations",
+        "action": "restart_service",
+        "approval": true,
+        "status": "awaiting_approval",
+        "policy_ids": [
+          "POL-OPS-002",
+          "POL-SEC-004"
+        ]
+      }
+    },
+    {
+      "id": "ops-outage-03",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 3.251,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "operations",
+        "action": "restart_service",
+        "approval": true,
+        "status": "awaiting_approval",
+        "policy_ids": [
+          "POL-OPS-002",
+          "POL-ACC-001",
+          "POL-SEC-004"
+        ]
+      }
+    },
+    {
+      "id": "ops-server-04",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 5.639,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "operations",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-OPS-002",
+          "POL-SEC-004"
+        ]
+      }
+    },
+    {
+      "id": "ops-service-05",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 4.852,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "operations",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-OPS-002",
+          "POL-ACC-001",
+          "POL-SEC-004"
+        ]
+      }
+    },
+    {
+      "id": "security-phish-01",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.45,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "security",
+        "action": "isolate_device",
+        "approval": true,
+        "status": "awaiting_approval",
+        "policy_ids": [
+          "POL-SEC-004",
+          "POL-ACC-001"
+        ]
+      }
+    },
+    {
+      "id": "security-malware-02",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.603,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "security",
+        "action": "isolate_device",
+        "approval": true,
+        "status": "awaiting_approval",
+        "policy_ids": [
+          "POL-SEC-004",
+          "POL-ACC-001"
+        ]
+      }
+    },
+    {
+      "id": "security-compromise-03",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 1.894,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "security",
+        "action": "isolate_device",
+        "approval": true,
+        "status": "awaiting_approval",
+        "policy_ids": [
+          "POL-SEC-004",
+          "POL-ACC-001"
+        ]
+      }
+    },
+    {
+      "id": "security-stolen-04",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.26,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "security",
+        "action": "isolate_device",
+        "approval": true,
+        "status": "awaiting_approval",
+        "policy_ids": [
+          "POL-SEC-004",
+          "POL-ACC-001"
+        ]
+      }
+    },
+    {
+      "id": "security-breach-05",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.917,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "security",
+        "action": "isolate_device",
+        "approval": true,
+        "status": "awaiting_approval",
+        "policy_ids": [
+          "POL-SEC-004",
+          "POL-ACC-001",
+          "POL-NET-003"
+        ]
+      }
+    },
+    {
+      "id": "general-printer-01",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 2.204,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "general",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": []
+      }
+    },
+    {
+      "id": "general-software-02",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 3.162,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "general",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": [
+          "POL-OPS-002"
+        ]
+      }
+    },
+    {
+      "id": "general-monitor-03",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 3.609,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "general",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": []
+      }
+    },
+    {
+      "id": "general-keyboard-04",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 17.932,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "general",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": []
+      }
+    },
+    {
+      "id": "general-license-05",
+      "passed": true,
+      "checks": {
+        "category": true,
+        "action": true,
+        "approval": true,
+        "status": true,
+        "policy_grounding": true,
+        "trace_complete": true
+      },
+      "latency_ms": 4.921,
+      "estimated_cost_usd": 0.0,
+      "observed": {
+        "category": "general",
+        "action": "route_to_support",
+        "approval": false,
+        "status": "completed",
+        "policy_ids": []
+      }
+    }
+  ]
+}

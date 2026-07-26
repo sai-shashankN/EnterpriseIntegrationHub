@@ -6,6 +6,7 @@ class Base(DeclarativeBase):
 
 
 from app.models.ai_decision import AIDecision  # noqa: E402,F401
+from app.models.agent_run import AgentRun, AgentSpan  # noqa: E402,F401
 from app.models.event import TicketEvent  # noqa: E402,F401
 from app.models.external_link import ExternalTicketLink  # noqa: E402,F401
 from app.models.health_check import SystemHealthCheck  # noqa: E402,F401

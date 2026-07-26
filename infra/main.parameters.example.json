@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": {"value": "dev"},
+    "databaseUrl": {"value": "postgresql+asyncpg://USER:PASSWORD@HOST:5432/enterprise_hub"},
+    "gatewayApiKey": {"value": "replace-through-a-secure-parameter"},
+    "foundryProjectEndpoint": {
+      "value": "https://YOUR-ACCOUNT.services.ai.azure.com/api/projects/YOUR-PROJECT"
+    },
+    "foundryModelDeploymentName": {"value": "gpt-4.1-mini"}
+  }
+}

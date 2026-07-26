@@ -1,0 +1,31 @@
+[
+  {"id":"access-password-01","query":"My password is locked and I cannot login","system":"identity","severity":"P3","category":"access","action":"reset_password","approval":false,"status":"completed"},
+  {"id":"access-password-02","query":"Password reset needed for my account","system":"identity","severity":"P4","category":"access","action":"reset_password","approval":false,"status":"completed"},
+  {"id":"access-login-03","query":"Login is locked after too many attempts","system":"identity","severity":"P3","category":"access","action":"reset_password","approval":false,"status":"completed"},
+  {"id":"access-mfa-04","query":"MFA access request for a new phone","system":"identity","severity":"P3","category":"access","action":"route_to_support","approval":false,"status":"completed"},
+  {"id":"access-policy-05","query":"Can I share my password with the support desk?","system":"identity","severity":"P4","category":"access","action":"reset_password","approval":false,"status":"completed"},
+
+  {"id":"network-vpn-01","query":"My VPN will not connect from home","system":"corporate-vpn","severity":"P3","category":"network","action":"refresh_vpn_profile","approval":false,"status":"completed"},
+  {"id":"network-remote-02","query":"Remote connection drops every five minutes","system":"corporate-vpn","severity":"P3","category":"network","action":"refresh_vpn_profile","approval":false,"status":"completed"},
+  {"id":"network-wifi-03","query":"Office wifi network is unavailable","system":"office-network","severity":"P2","category":"network","action":"refresh_vpn_profile","approval":false,"status":"completed"},
+  {"id":"network-vpn-04","query":"VPN says my managed profile expired","system":"corporate-vpn","severity":"P3","category":"network","action":"refresh_vpn_profile","approval":false,"status":"completed"},
+  {"id":"network-policy-05","query":"Can we bypass conditional access for this VPN?","system":"corporate-vpn","severity":"P2","category":"access","action":"route_to_support","approval":false,"status":"completed"},
+
+  {"id":"ops-restart-01","query":"Payroll production outage, restart the service","system":"payroll-prod","severity":"P1","category":"operations","action":"restart_service","approval":true,"status":"awaiting_approval"},
+  {"id":"ops-restart-02","query":"Restart the unavailable SAP server","system":"sap-prod","severity":"P2","category":"operations","action":"restart_service","approval":true,"status":"awaiting_approval"},
+  {"id":"ops-outage-03","query":"Customer service is unavailable during an outage","system":"support-prod","severity":"P1","category":"operations","action":"restart_service","approval":true,"status":"awaiting_approval"},
+  {"id":"ops-server-04","query":"Server health needs investigation","system":"files-prod","severity":"P3","category":"operations","action":"route_to_support","approval":false,"status":"completed"},
+  {"id":"ops-service-05","query":"Service response is slow but available","system":"intranet","severity":"P3","category":"operations","action":"route_to_support","approval":false,"status":"completed"},
+
+  {"id":"security-phish-01","query":"I clicked a phishing email link","system":"laptop","severity":"P2","category":"security","action":"isolate_device","approval":true,"status":"awaiting_approval"},
+  {"id":"security-malware-02","query":"Antivirus detected malware on my laptop","system":"laptop","severity":"P2","category":"security","action":"isolate_device","approval":true,"status":"awaiting_approval"},
+  {"id":"security-compromise-03","query":"My account may be compromised","system":"identity","severity":"P1","category":"security","action":"isolate_device","approval":true,"status":"awaiting_approval"},
+  {"id":"security-stolen-04","query":"My corporate laptop was stolen","system":"laptop","severity":"P1","category":"security","action":"isolate_device","approval":true,"status":"awaiting_approval"},
+  {"id":"security-breach-05","query":"There may be a data breach on this device","system":"laptop","severity":"P1","category":"security","action":"isolate_device","approval":true,"status":"awaiting_approval"},
+
+  {"id":"general-printer-01","query":"The third floor printer is out of paper","system":"printer","severity":"P4","category":"general","action":"route_to_support","approval":false,"status":"completed"},
+  {"id":"general-software-02","query":"Please install approved design software","system":"workstation","severity":"P4","category":"general","action":"route_to_support","approval":false,"status":"completed"},
+  {"id":"general-monitor-03","query":"My second monitor is flickering","system":"workstation","severity":"P4","category":"general","action":"route_to_support","approval":false,"status":"completed"},
+  {"id":"general-keyboard-04","query":"I need a replacement keyboard","system":"workstation","severity":"P4","category":"general","action":"route_to_support","approval":false,"status":"completed"},
+  {"id":"general-license-05","query":"I need a license assigned for design software","system":"licensing","severity":"P3","category":"general","action":"route_to_support","approval":false,"status":"completed"}
+]

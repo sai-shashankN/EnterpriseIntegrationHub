@@ -1,0 +1,10 @@
+name: enterprise-integration-hub-agentops
+metadata:
+  template: enterprise-agentops@1.0.0
+services:
+  gateway:
+    project: .
+    host: containerapp
+    language: python
+    docker:
+      path: gateway/Dockerfile
